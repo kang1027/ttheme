@@ -262,7 +262,7 @@ test('a tuned palette travels by its name alone, made from the original, and joi
   )
 })
 
-test('a tuning that turns a palette into its other mode is not sent as a link the receiver could not add', async () => {
+test('a tuning that would turn a palette into its other mode is not worn, so the link carries the original', async () => {
   const sender = installedHome(['ttheme-project@ttheme/juno'])
 
   const other = {
@@ -278,10 +278,9 @@ test('a tuning that turns a palette into its other mode is not sent as a link th
   writeKept(homesIn(sender).dataHome, [juno])
   writeTone(sender, { 'ttheme-project@ttheme/juno': { dark: { background: '#fafafa', foreground: '#111111' } } })
 
-  await assert.rejects(
-    sharedLink(sender, ['juno']),
-    /ttheme-project@ttheme\/juno cannot be shared with your tuning \(.*\), share the original/,
-  )
+  const link = await sharedLink(sender, ['juno'])
+  writeTone(sender, {})
+  assert.equal(link, await sharedLink(sender, ['juno']))
 })
 
 test('adding a set file, or a link with a tuned palette, before you have a local marketplace makes one, keeps it and proposes what the commons lacks', async () => {
