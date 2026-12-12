@@ -153,6 +153,7 @@ __tt_warp_write() {
   local REPLY pair base=$TTHEME_STATE_DIR/$TTHEME_WARP_NAME.base held=$TTHEME_STATE_DIR/$TTHEME_WARP_NAME.system
   local -a at reply TTHEME_WARP_LINES
   integer back=0
+  [[ -n $1 ]] || return 1
   __tt_warp_read || return 1
   __tt_warp_says "$1" && return 0
   if [[ $1 == *'path = "ttheme-'* ]]; then
@@ -214,10 +215,10 @@ __tt_warp_want() {
     if [[ -n $view && -r $TTHEME_WARP_THEMES/$view ]]; then
       __tt_warp_ref $view $pal
     else
-      __tt_warp_value $pal
+      __tt_warp_value $pal || return 1
     fi
   elif [[ -n $TTHEME_STARTUP && -n ${TTHEME_PALETTE[$TTHEME_STARTUP]} ]]; then
-    __tt_warp_value $TTHEME_STARTUP
+    __tt_warp_value $TTHEME_STARTUP || return 1
   elif [[ -e $base ]]; then
     REPLY=$(<$base)
     [[ -n $REPLY ]] || REPLY='"dark"'
@@ -230,6 +231,7 @@ __tt_warp_want() {
 
 __tt_warp_wear() {
   local value=$1
+  [[ -n $value ]] || return 1
   [[ $value != *'path = "ttheme-'* || -e $TTHEME_WARP_THEMES/${${value#*path = \"}%%\"*} ]] || return 1
   __tt_warp_set "$value" || return 1
   [[ $value == *'path = "ttheme-'* ]] || zf_rm -f -- $TTHEME_STATE_DIR/$TTHEME_WARP_NAME.base 2>/dev/null

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - A pin can carry one of its palette's pictures. In `ttheme pin`, move to a picture on the panel's Pictures row with `,` and `.` (and `s`, which in `ttheme pin` keeps the picture for the pin) before you press `enter`: the folder or host then shows that picture, while the palette keeps its own everywhere else, so two folders can wear the same palette with different pictures. `ttheme pins` and `ttheme unpin` name the picture beside the palette. Before, a pin named only a palette and always showed the picture the palette had. In Konsole and Terminal.app a newly pinned picture shows once the app restarts, and a pin whose picture you delete shows its palette's own picture again.
+- In Warp, a palette whose theme file for the mode you are in is missing no longer leaves `theme = ` empty in `settings.toml`. Warp refused that file and stopped taking palettes, and the theme ttheme keeps for `ttheme off` was lost with it. Now the theme stays as it was.
 
 ## 1.2.125
 

@@ -1558,6 +1558,15 @@ done
   REPLY=; __tt_warp_value ttheme-project@ttheme/vocaloid/hatsune-miku
   [[ $REPLY == '{ custom = { name = "ttheme-project@ttheme/vocaloid/hatsune-miku", path = "ttheme-ttheme-project--ttheme--vocaloid--hatsune-miku.dark.89abcdef.yaml" } }' ]] ||
     { print -u2 "a Warp palette with a picture did not wear its newest pictured theme: $REPLY"; exit 1 }
+  print -r -- '"koi"' >| $TTHEME_STATE_DIR/warp.base
+  print -rl -- '[appearance.themes]' "$(ours ttheme-project@ttheme/vocaloid/hatsune-miku)" >| $XDG_CONFIG_HOME/dotwarp/settings.toml
+  rm -f $TTHEME_WARP_THEMES/ttheme-ttheme-project--ttheme--vocaloid--kaito.*.yaml
+  before=$(<$TTHEME_WARP_SETTINGS)
+  __tt_apply "$TTHEME_PALETTE[ttheme-project@ttheme/vocaloid/kaito]"
+  TTHEME_STARTUP=ttheme-project@ttheme/vocaloid/kaito
+  __tt_osc_reset
+  [[ "$(<$TTHEME_WARP_SETTINGS)" == "$before" && "$(<$TTHEME_STATE_DIR/warp.base)" == '"koi"' ]] ||
+    { print -u2 "a Warp palette with no theme file in the mode worn emptied Warp's theme, or dropped the one ttheme off gives back:"; cat $TTHEME_WARP_SETTINGS; exit 1 }
   rm -rf $TTHEME_WARP_TABS
 ) || exit 1
 (
