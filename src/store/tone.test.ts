@@ -58,6 +58,13 @@ test('a tone that changes nothing hands back the very same entry', () => {
   assert.equal(tuned([gojo], {})[0], gojo)
 })
 
+test('a tone that would turn the palette into its other mode is not worn, so every terminal still finds it in its own', () => {
+  const gojo = entry('ttheme-project@ttheme/jujutsu-kaisen/gojo-satoru')
+  assert.equal(tonedEntry(gojo, { background: '#fff5fb', cursor: '#ff8800' }), gojo)
+  assert.equal(tonedEntry(gojo, { background: '#000000' }).background, '#000000')
+  assert.equal(tuned([gojo], { [gojo.name]: { dark: { background: '#fff5fb' } } })[0], gojo)
+})
+
 test('overrideOf keeps just what differs from the palette, and a tone read back is the tone written', () => {
   const gojo = entry('ttheme-project@ttheme/jujutsu-kaisen/gojo-satoru')
   const colors = slotColors(gojo)

@@ -147,6 +147,10 @@ export function tonedEntry(entry: PaletteEntry, over: Override | undefined): Pal
 
   const pick = (slot: ToneSlot) => over[slot] ?? slotColor(entry, slot)
 
+  if (modeOf({ background: pick('background'), foreground: pick('foreground') }) !== modeOf(entry)) {
+    return entry
+  }
+
   return withColors(entry, {
     background: pick('background'),
     foreground: pick('foreground'),

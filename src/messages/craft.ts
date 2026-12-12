@@ -1,3 +1,4 @@
+import { type Mode, otherOf } from '../core/mode.ts'
 import { row } from './row.ts'
 
 export function useWorn(worn: string): string {
@@ -119,6 +120,12 @@ export function failsChecks(full: string, failing: readonly string[]): string {
 
 export function toneTakes(action: string): string {
   return `tone takes edit or reset, not ${action}`
+}
+
+export function toneKeepsMode(mode: Mode): string {
+  const other = otherOf(mode)
+
+  return `A tuning keeps a ${mode} palette's background ${mode === 'dark' ? 'darker' : 'lighter'} than its text, \`ttheme ${other}\` shows its ${other} mode`
 }
 
 export function backToOriginalColors(): string {

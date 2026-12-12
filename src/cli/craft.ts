@@ -596,7 +596,7 @@ async function editTone(homes: Homes, name: string, hosted: boolean): Promise<nu
       original: colorsOfTheme(toTheme(base)),
       tone: true,
       decode: decoded,
-      check: () => undefined,
+      check: (e) => (modeOf(e.colors) === modeOf(base) ? undefined : msg.toneKeepsMode(modeOf(base))),
     },
     hosted,
   )

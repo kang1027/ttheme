@@ -96,7 +96,9 @@ terminal. Once one of them hears a change, every terminal you wired switches
 with it. A first `init` where one of them is there starts on `auto`.
 
 The built-in palettes carry both modes, and a marketplace palette made in one
-mode gets the other made for it. Your tuning belongs to the mode it was made in.
+mode gets the other made for it. Your tuning belongs to the mode it was made in,
+and keeps it: a dark palette's background stays darker than its text. For a
+light background, switch to `light`.
 
 ## Pin a Folder or an ssh Host
 
